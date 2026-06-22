@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liquid Glass Circle</title>
+<style>
+  :root {
+    --size: 60px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 彩色背景，方便看到玻璃的透光与折射感 */
+    background:
+      radial-gradient(circle at 20% 30%, #ff6ec4 0%, transparent 40%),
+      radial-gradient(circle at 80% 20%, #7873f5 0%, transparent 45%),
+      radial-gradient(circle at 50% 80%, #4ade80 0%, transparent 40%),
+      linear-gradient(135deg, #1e293b, #0f172a);
+    background-color: #0f172a;
+    font-family: -apple-system, system-ui, sans-serif;
+  }
+
+  /* 液态玻璃圆 */
+  .liquid-glass {
+    width: var(--size);
+    height: var(--size);
+    border-radius: 50%;
+    position: relative;
+
+    /* 半透明底色 + 模糊背后内容（玻璃的核心） */
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(8px) saturate(180%);
+    -webkit-backdrop-filter: blur(8px) saturate(180%);
+
+    /* 玻璃边缘的高光描边 */
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    /* 立体感：外阴影 + 内部上方高光 + 内部下方暗角 */
+    box-shadow:
+      0 4px 16px rgba(0, 0, 0, 0.25),
+      inset 0 1px 1px rgba(255, 255, 255, 0.6),
+      inset 0 -2px 6px rgba(255, 255, 255, 0.15);
+
+    overflow: hidden;
+  }
+
+  /* 顶部高光反射（液态玻璃的光泽） */
+  .liquid-glass::before {
+    content: "";
+    position: absolute;
+    top: 6%;
+    left: 12%;
+    width: 55%;
+    height: 35%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 50% 0%,
+      rgba(255, 255, 255, 0.85),
+      rgba(255, 255, 255, 0) 70%
+    );
+    filter: blur(2px);
+  }
+
+  /* 底部一抹折射色彩 */
+  .liquid-glass::after {
+    content: "";
+    position: absolute;
+    bottom: -20%;
+    left: -10%;
+    width: 80%;
+    height: 60%;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(120, 180, 255, 0.35),
+      rgba(120, 180, 255, 0) 70%
+    );
+    filter: blur(4px);
+  }
+</style>
+</head>
+<body>
+  <div class="liquid-glass"></div>
+</body>
+</html>
